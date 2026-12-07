@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Edufun Kids",
+  "upstream": "https://github.com/ai-playbooks/nursery_rhyme_music_video",
+  "start_prompt": "EDUFUN_SYSTEM_PROMPT.md",
+  "intake": {
+    "required": [
+      "topic_or_learning_goal",
+      "aspect_ratio",
+      "target_runtime_minutes"
+    ],
+    "aspect_ratio_choices": [
+      "16:9 landscape",
+      "9:16 vertical"
+    ],
+    "research": "Research current YouTube title patterns for the topic and suggest five original title ideas before production.",
+    "run_approval": "One GO before generation credits are used; a clear start instruction with all choices can count as GO."
+  },
+  "production": [
+    {
+      "order": 1,
+      "app": "Clone Voice",
+      "output": "Original complete song audio, close to requested runtime"
+    },
+    {
+      "order": 2,
+      "app": "Artistly",
+      "feature": "Music Storyboard",
+      "input": "Exact completed song audio",
+      "output": "Numbered scene images mapped to lyric and time ranges"
+    },
+    {
+      "order": 3,
+      "app": "Video Express",
+      "mode": "Image-to-video",
+      "output": "One completed animated clip per scene, in chosen aspect ratio"
+    },
+    {
+      "order": 4,
+      "app": "Video Express or Canva",
+      "fallback": "If Video Express assembly fails, download all animated clips and the song, then assemble in Canva",
+      "output": "Saved editable timeline and exported MP4"
+    }
+  ],
+  "quality_gates": {
+    "match_visuals_to_lyrics": true,
+    "preview_each_clip": true,
+    "verify_scene_order_and_count": true,
+    "no_blank_canvas_or_unintentional_gaps": true,
+    "no_static_image_substitution_or_single_clip_loop": true,
+    "audio_starts_at_zero": true,
+    "final_video_ends_with_song": true,
+    "verify_export_opens_and_plays": true
+  },
+  "constraints": {
+    "preserve_character_and_art_style": true,
+    "one_clip_per_storyboard_scene": true,
+    "do_not_publish_without_separate_request": true,
+    "upstream_first_take_ships_rule_applies": false
+  }
+}
