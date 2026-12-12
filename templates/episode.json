@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "episode_id": null,
+  "title": null,
+  "learning_goal": null,
+  "character_reference": null,
+  "aspect_ratio": null,
+  "width": null,
+  "height": null,
+  "fps": 24,
+  "duration_ms": null,
+  "pilot_scene_id": null,
+  "scenes": []
+}

@@ -1,26 +1,39 @@
-# Edufun Kids video workflow
+# Edufun Kids | Nursery-rhyme video toolkit
 
-This is Edufun Kids' fork of the [nursery rhyme music video workflow](https://github.com/ai-playbooks/nursery_rhyme_music_video), adapted for children's educational and rhyme videos.
+A production workflow for original children's learning and rhyme videos: **CloneVoice → Artistly → VideoExpress**, with Canva as the assembly fallback. This is the Edufun Kids fork of the [upstream nursery-rhyme workflow](https://github.com/ai-playbooks/nursery_rhyme_music_video). It borrows the documentary toolkit's readiness, preview and export checks, not its visual style.
 
-## Start a project
+## Prompt to use with any AI
 
-Use [EDUFUN_SYSTEM_PROMPT.md](EDUFUN_SYSTEM_PROMPT.md) as the production prompt. The agent collects the topic, video format (16:9 or 9:16), and requested runtime, then researches YouTube and suggests five original title ideas. After you select one, it presents a short production brief and waits for one **GO** before using generation credits.
+> Use my [Edufun Kids repository](https://github.com/sajerestan1/edufun-kids-nursery-rhyme-workflow) to start a new nursery-rhyme video. Read AGENTS.md first, then EDUFUN_SYSTEM_PROMPT.md and the workflow files it points to. Ask for the learning goal, format and length only if I haven't supplied them. Work on one stage at a time. Show me the scene-by-scene plan, scratch preview and credit estimate before using any credits. Do not start the full animation batch until I approve the pilot. If you can't open these files, tell me which ones to attach instead of guessing.
 
-The workflow then:
+## What happens before you spend credits
 
-1. Writes and generates the complete song in Clone Voice.
-2. Uploads that exact song to Artistly's **Music Storyboard** and generates numbered scene images mapped to the lyrics and time ranges.
-3. Animates every matching image in Video Express, checking clip completion and scene mapping.
-4. Assembles and syncs the clips with the song in Video Express. If its timeline fails, downloads the animated clips and audio and assembles them in Canva.
-5. Checks that the scenes match the lyrics, the timeline has no blank gaps or duplicates, and the final clip ends with the song. Saves the editable project and verifies the MP4 export.
+1. **Plan:** lock the topic, 16:9 or 9:16, runtime and title. Make a beat sheet with an original lyric cue, action and visual reference for every scene. Show the timed storyboard, a short scratch proof of the hardest section, and the proposed credit limits.
+2. **Pilot after GO:** generate one original song, one planned storyboard batch, and just one preview clip. Verify the actual song, images, scene order, character consistency and lyric sync. Show the pilot.
+3. **Full batch after GO FULL:** finish only the remaining mapped animations without repeating the pilot. Save the editable project, sync once against the locked song, and verify that the final MP4 plays. If VideoExpress assembly fails, use the same clips and exact song in Canva.
 
-## Project files
+Read the full [production workflow](EDUFUN_WORKFLOW.md) and [readiness checklist](READINESS.md). Log actual progress privately in one folder per episode; never commit paid assets, provider URLs, private job IDs or credentials. A queued export is not a finished video. YouTube publishing is separate.
 
-- [EDUFUN_SYSTEM_PROMPT.md](EDUFUN_SYSTEM_PROMPT.md): operating prompt for new runs.
-- [EDUFUN_WORKFLOW.md](EDUFUN_WORKFLOW.md): production steps and quality checks.
-- [EDUFUN_WORKFLOW.json](EDUFUN_WORKFLOW.json): machine-readable workflow settings.
-- [PROMPT_GUIDE.md](PROMPT_GUIDE.md): upstream animation prompt reference.
-- [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) and [WORKFLOW.json](WORKFLOW.json): original upstream files, kept for reference. Use the Edufun prompt and workflow when they differ.
-- [WORKFLOW_STATE.json](WORKFLOW_STATE.json): clean checkpoint for the next run.
+## Free local rehearsal (does not use your apps)
 
-Do not publish to YouTube unless the user separately asks.
+The checker requires Python 3.10+ and FFmpeg/FFprobe on PATH. The optional demo uses Pillow and FFmpeg with libx264 and AAC. On Windows, use `py -3` if `python` is unavailable.
+
+~~~sh
+python -m pip install -r requirements-demo.txt
+python -m unittest discover -s scripts -p "test_*.py" -v
+python scripts/demo.py --ratio 16:9 --out work/demo-landscape
+python scripts/demo.py --ratio 9:16 --out work/demo-vertical
+python scripts/edufun_check.py plan work/demo-landscape/episode.json
+python scripts/edufun_check.py resume work/demo-landscape/episode.json work/demo-landscape/run-state.json
+python scripts/edufun_check.py export work/demo-landscape/episode.json work/demo-landscape/Edufun-Local-Workflow-Test.mp4 --song work/demo-landscape/Original-Scratch-Music.wav
+~~~
+
+Use new or empty demo output folders; the demo will not overwrite a run. Each 12-second demo uses three original local animations and a scratch instrumental. It produces a timed contact sheet and a playable, decoded MP4. It does **not** sign in, call CloneVoice, Artistly, VideoExpress or Canva, validate live website controls, or spend credits. The checker validates timing, orientation, checkpoint consistency and file health; watch the visuals and listen to the song separately to judge creative quality.
+
+## Start files
+
+- [AGENTS.md](AGENTS.md): the entry point for a fresh chat.
+- [EDUFUN_SYSTEM_PROMPT.md](EDUFUN_SYSTEM_PROMPT.md): how to run a production.
+- [EDUFUN_WORKFLOW.md](EDUFUN_WORKFLOW.md), [READINESS.md](READINESS.md), and [EDUFUN_WORKFLOW.json](EDUFUN_WORKFLOW.json): workflow, approval boundaries, and settings.
+- [Episode template](templates/episode.json) and [private run-state template](templates/run-state.json): copy into your own local episode folder. The root `WORKFLOW_STATE.json`, `WORKFLOW_STATE.example.json`, and `prompt_book.json` are legacy/reference files; do not use them as live storage.
+- [PROMPT_GUIDE.md](PROMPT_GUIDE.md): upstream design reference for keeping mouth motion from accidentally lip-syncing the song. `SYSTEM_PROMPT.md` and `WORKFLOW.json` are upstream reference only; they do not override Edufun's workflow.

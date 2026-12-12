@@ -1,44 +1,28 @@
 # Edufun Kids production workflow
 
-This fork follows the upstream [nursery rhyme music video workflow](https://github.com/ai-playbooks/nursery_rhyme_music_video), with Edufun-specific intake, semantic scene planning, and video quality checks. Start new runs with [EDUFUN_SYSTEM_PROMPT.md](EDUFUN_SYSTEM_PROMPT.md). Keep the upstream files for reference; they do not override the Edufun instructions.
+Use [EDUFUN_SYSTEM_PROMPT.md](EDUFUN_SYSTEM_PROMPT.md) in a fresh chat and [READINESS.md](READINESS.md) as the gate checklist. This workflow adapts the documentary toolkit's staged approvals and real visual proof for a children's music video. The upstream method is reference only.
 
-## Intake and title research
+| Gate | Work | Evidence to advance |
+|---|---|---|
+| A. Lock brief | Agree learning goal, target length, aspect ratio and title. For an open title, research current comparable YouTube results and propose five original titles. | Chosen brief and title; no generation implied. |
+| B. No-credit readiness | Draft original lyrics, make provisional timecodes, character reference, complete contact sheet, and short local scratch proof. Check account/tool capabilities through supported interfaces if live access has been authorized. Estimate song, image and animation units and any published credit costs. | Real storyboard thumbnails and scratch preview, limits shown. User's scoped **GO** required for paid pilot. |
+| C. Audio and images | Generate one song within scope, download and listen, record actual duration, and save that exact source. Create the planned Artistly Music Storyboard image batch using that audio; inspect every still for correct cue, character and orientation. | Verified locked song, contiguous updated scene ranges and matched image per scene. A material change requires approval before further spend. |
+| D. Single paid pilot | Pick the hardest beat, animate its own source image, and check its matching music segment. Avoid accidental mouth-sync unless requested; use the [prompt guide](PROMPT_GUIDE.md) where applicable. | Playable real pilot proof, full storyboard, remaining clip count and limits shown. User's **GO FULL** required for remaining paid work. |
+| E. Remaining clips | Generate one numbered clip per remaining scene, at the confirmed concurrency limit. Check IDs and files before reuse or retry. Preview each clip against its own audio cue. | One unique playable clip per mapped cue; keep the approved pilot rather than regenerating it. |
+| F. Assembly and export | Assemble against the locked song from t=0. Use VideoExpress first; if its timeline fails, reuse the exact same downloaded clips/song in Canva. Align scene edits to cues and trim the last frame to the song. | Saved editable project, verified playable H.264/AAC MP4. Review start, all transitions and the end. |
+| G. Hand back | Share the file and editable project link where the user can open them. | Export inspected; missing app permissions or pending rendering explicitly noted. No YouTube publication implied. |
 
-At the start of a new project, collect the topic or learning goal, 16:9 landscape or 9:16 vertical format, and requested runtime. If the topic is open, ask whether the user wants the agent to choose. Research current YouTube results in that subject, compare visible title patterns and performance signals, then suggest five original titles. Do not reuse a past title or copy another video's wording.
+## Planning and checkpoints
 
-After the user chooses a title, prepare a brief that names the format, runtime, music approach, consistent character/style, planned number of storyboard scenes, and the four production apps. Get one GO before the first credit-consuming action. If the user already gave a title and an explicit start instruction, treat that as approval and record the brief in a short line.
+- Create one private folder `work/<episode-id>/`. Copy [episode.json](templates/episode.json) and [run-state.json](templates/run-state.json) there. Use the same episode ID and work folder on resume. The root upstream checkpoints are not runtime files.
+- Keep one timecode list with integer milliseconds and one frame rate. Each scene has its unique ID, cue, visible action, and a reference to the real sketch or visual. Store actual Asset/VideoExpress IDs in private notes and match them to the episode's scene IDs. On a longer song, divide at meaningful lyric turns, not at arbitrary recurring intervals. No duplicate clip or blank frame as filler.
+- Keep a separate private event log for attempts. Before any paid submit, save an intent (`submitting`); after the app answers, record the accepted job identifier or stable saved-record reference and its status. Update the record in place upon an observed state change. If a confirmation is uncertain, check job history and reconcile before retrying. An unknown job stays blocked; a confirmed failure can be retried only within the approved cap. Retain the prior failed attempt in the private event log.
+- The checkpoint's approval strings identify the user's real approval message and the shown scope; they do not grant approval by themselves. A local demo has `mode: local-demo` and never authorizes or interacts with a paid app.
+- If an editor app is blocked, report the smallest blocker, current state, and what can still be done. Do not work around browser security, payment or account permission.
 
-## Make the song
+## Verification and release
 
-Use Clone Voice to write and generate an original song for the topic and requested runtime. Structure the lyrics with a clear opening, verses, repeated chorus, and ending as the topic requires. The song must teach or reinforce the stated learning goal. Confirm the completed audio exists, plays, and is near the requested length. Keep the source MP3 and exact duration in the project notes.
-
-## Build a music storyboard in Artistly
-
-Upload the completed song to Artistly and select **Music Storyboard**. Use the audio itself to map scene boundaries. Do not invent a separate story that competes with the song.
-
-Create a numbered scene map before generating: scene number; start/end time; matching lyric or instrumental cue; character(s); location; visible action; emotion; image ID; planned animation duration. Each visual should clearly depict what the matching lyric is about. Keep recurring character appearance, wardrobe, scale, palette, and art style consistent. Generate images in the selected aspect ratio and check that every planned scene has an image.
-
-## Animate in Video Express
-
-Use image-to-video animation for every numbered Artistly scene, in the same scene order and aspect ratio. Use animation actions that fit the lyric cue: show the object or action named in the words, and make the movement readable for young children. Preserve the recurring character and setting where appropriate. Track each job through completion. Do not treat queued or processing clips as finished.
-
-After all jobs complete, check the exported clips are playable and verify their count and scene mapping against the scene map. Preview them briefly for obvious semantic mismatches, blank frames, wrong character, or wrong orientation. Repair only the affected scenes.
-
-## Assemble and sync
-
-Try Video Express assembly first. Use the source song once, beginning at time zero. Place each numbered clip on the timeline in the same order as the storyboard and align scene changes to their audio time ranges.
-
-If Video Express cannot assemble or save the complete timeline, download all completed animated clips and the exact song file, keeping numeric filenames such as `scene-01.mp4`. Import all of them into Canva. Use one full-frame video per scene/page in the correct order. Keep the song as a single audio track. Do not make a video from a blank page, a still image, or one repeated clip. Do not leave unused blanks, gaps, or duplicate scenes.
-
-Trim or adjust the final scene so the picture ends with the music. Check the timeline at the opening, each transition, and the ending. Confirm the project duration matches the song, the complete song is covered, the canvas is never blank, and the scenes make sense with the words at those points.
-
-## Final checks and handoff
-
-Before completion, verify:
-- the editable project is saved;
-- every storyboard scene has one matching completed video clip;
-- the audio and scene order are correct;
-- the full video plays for the requested length and format;
-- the final exported MP4 opens and plays.
-
-Return the Canva or Video Express project link and the exported file location or download link. Do not say the MP4 was exported unless you have checked that the file exists and plays. Publishing to YouTube is a separate user request.
+- `python scripts/edufun_check.py plan work/<id>/episode.json` checks unique scene IDs, contiguous timecodes, cues, and the planned canvas.
+- `python scripts/edufun_check.py resume work/<id>/episode.json work/<id>/run-state.json` checks checkpoint consistency. It flags prior submissions, requires recorded approvals in production, and surfaces ambiguous or failed jobs. Reconcile with the app yourself; the tool never reads a website.
+- `python scripts/edufun_check.py export work/<id>/episode.json work/<id>/final.mp4 --song work/<id>/locked-song.mp3` checks file existence, geometry, codec, frame rate, duration and stream start/end, and decodes the whole export. Near-black spans are flagged for review. The checker verifies timing against the source, not that the timeline uses the exact approved recording by ear; listen and verify the music and picture at the first note, each change, and the end.
+- Report structural checks separately from actual scene/music review, and local rehearsal separately from live verification. A successful command, accepted render request, or saved project is not proof of finished media.
