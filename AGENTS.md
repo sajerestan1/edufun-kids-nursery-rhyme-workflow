@@ -7,3 +7,5 @@ Use a separate private folder under `work/` for each episode. Follow the no-cred
 Checkpoint before and after each paid submission. On resume, match the saved job to the live app rather than pressing Generate again. Leave an unknown job unresolved and report it. The scene map, source song, and checked final export carry forward across editors. A queue receipt does not count as a finished MP4.
 
 Use the documented local demo and tests to validate edits. A demo is not a live-service test. Never commit runtime state, private data, source media or exports to this public fork. Keep the upstream files intact unless the user specifically asks to change them.
+
+After the user approves the finished, verified cut, follow the [release package gate](RELEASE_PACKAGE.md): one separately composed cover per approved export ratio, plus the video title, description and relevant tags. A production/pilot approval or export queue does not count. Nothing is posted as part of this step.

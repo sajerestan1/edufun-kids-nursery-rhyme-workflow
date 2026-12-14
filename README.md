@@ -37,3 +37,7 @@ Use new or empty demo output folders; the demo will not overwrite a run. Each 12
 - [EDUFUN_WORKFLOW.md](EDUFUN_WORKFLOW.md), [READINESS.md](READINESS.md), and [EDUFUN_WORKFLOW.json](EDUFUN_WORKFLOW.json): workflow, approval boundaries, and settings.
 - [Episode template](templates/episode.json) and [private run-state template](templates/run-state.json): copy into your own local episode folder. The root `WORKFLOW_STATE.json`, `WORKFLOW_STATE.example.json`, and `prompt_book.json` are legacy/reference files; do not use them as live storage.
 - [PROMPT_GUIDE.md](PROMPT_GUIDE.md): upstream design reference for keeping mouth motion from accidentally lip-syncing the song. `SYSTEM_PROMPT.md` and `WORKFLOW.json` are upstream reference only; they do not override Edufun's workflow.
+
+## After approval of the finished video
+
+After the user approves the finished, verified cut, follow the [release package gate](RELEASE_PACKAGE.md): one separately composed cover per approved export ratio, plus the video title, description and relevant tags. A production/pilot approval or export queue does not count. Nothing is posted as part of this step.
